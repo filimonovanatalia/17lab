@@ -1,5 +1,5 @@
 # 17lab
-Поменял имена файлов обратно на arr.h, arr.c, main.c, а названия функций оставил как в задании.
+Добавил диалог с пользователем: теперь программа сама спрашивает, что делать, и запрашивает параметры (k, индексы, искомое число), а не делает всё подряд молча. Названия функций не менял.
 
 arr.h
 
@@ -67,12 +67,13 @@ void solve_variant_14(double *ptr_array, int size) {
     for (int i = 0; i < max_index; i++)
         if (ptr_array[i] > 0) positive_count++;
 
-    printf("max = %.3f index = %d\n", max_val, max_index);
-    printf("positive before max = %d\n", positive_count);
+    printf("максимум = %.3f (индекс %d)\n", max_val, max_index);
+    printf("положительных до максимума = %d\n", positive_count);
 }
 
 void task1_lab13(void) {
     float A[N], temp;
+    printf("\n=== Задание 1 (Лаб 13) ===\n");
     for (int i = 0; i < N; i++) {
         printf("a[%d] = ", i + 1);
         scanf("%f", &temp);
@@ -82,7 +83,7 @@ void task1_lab13(void) {
     float B[N];
     for (int i = 0; i < N; i++) B[i] = A[i] * A[i];
 
-    printf("index  input  new\n");
+    printf("индекс  исходное  новое\n");
     for (int i = 0; i < N; i++)
         printf("%d  %.3f  %.3f\n", i + 1, A[i], B[i]);
 }
@@ -137,6 +138,7 @@ main.c
 int main(void) {
     task1_lab13();
 
+    printf("\n=== Задание 2 (Лаб 13): 100 элементов ===\n");
     int size100 = 100;
     double *arr100 = malloc(size100 * sizeof(double));
     full_elements(arr100, size100);
@@ -154,33 +156,60 @@ int main(void) {
     }
     double avg_pos = (count_pos > 0) ? (sum_pos / count_pos) : 0.0;
 
-    printf("arr100\n");
-    printf("sum_pos = %.3f\n", sum_pos);
-    printf("sum_neg = %.3f\n", sum_neg);
-    printf("count_pos = %d\n", count_pos);
-    printf("count_neg = %d\n", count_neg);
-    printf("avg_pos = %.3f\n", avg_pos);
+    printf("массив arr100\n");
+    printf("сумма положительных = %.3f\n", sum_pos);
+    printf("сумма отрицательных = %.3f\n", sum_neg);
+    printf("число положительных = %d\n", count_pos);
+    printf("число отрицательных = %d\n", count_neg);
+    printf("среднее положительных = %.3f\n", avg_pos);
 
+    printf("\n=== Задание 1 (Лаб 14): динамический массив ===\n");
     int size;
-    printf("size: ");
+    printf("Введите размер массива: ");
     scanf("%d", &size);
 
     double *ptr_array = malloc((size * 2 + 10) * sizeof(double));
     full_elements(ptr_array, size);
+
+    printf("Исходный массив:\n");
     put_elements(ptr_array, size);
 
+    printf("\n=== Вариант 14 ===\n");
     solve_variant_14(ptr_array, size);
-    printf("sum 1..3 = %.3f\n", sum_elements(ptr_array, 1, 3));
-    printf("find 2.0 = %d\n", find_element(ptr_array, size, 2.0));
-    printf("max 1..3 = %.3f\n", max_in_range(ptr_array, 1, 3));
 
+    int b, e;
+    printf("\nВведите begin и end для суммы: ");
+    scanf("%d %d", &b, &e);
+    printf("Сумма = %.3f\n", sum_elements(ptr_array, b, e));
+
+    double x;
+    printf("Введите число для поиска: ");
+    scanf("%lf", &x);
+    int idx = find_element(ptr_array, size, x);
+    if (idx == -1) printf("Элемент не найден\n");
+    else printf("Найден на позиции %d\n", idx);
+
+    int k, m;
+    printf("Введите границы K и M для максимума: ");
+    scanf("%d %d", &k, &m);
+    printf("Максимум = %.3f\n", max_in_range(ptr_array, k, m));
+
+    printf("\n=== Преобразование (квадрат) ===\n");
     double *new_array = calc_elements(ptr_array, size);
     put_elements(new_array, size);
 
-    size = delete_every_k(ptr_array, size, 3);
+    int kdel;
+    printf("\nВведите k для удаления каждого k-го элемента: ");
+    scanf("%d", &kdel);
+    size = delete_every_k(ptr_array, size, kdel);
+    printf("После удаления:\n");
     put_elements(ptr_array, size);
 
-    insert_after_every_k(ptr_array, &size, 2, -999.0);
+    int kins;
+    printf("\nВведите k для вставки -999 после каждого k-го: ");
+    scanf("%d", &kins);
+    insert_after_every_k(ptr_array, &size, kins, -999.0);
+    printf("После вставки:\n");
     put_elements(ptr_array, size);
 
     free(arr100);
