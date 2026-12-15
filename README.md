@@ -183,33 +183,6 @@ int main(void) {
 }
 ```
 
-```c
-// tests/test.c
-#include <stdio.h>
-#include "../src/arr.h"
-
-int main(void) {
-    double a[] = {1, -2, 3, 4, -5};
-    printf("%.3f\n", sum(a, 0, 4));
-    printf("%d\n", find(a, 5, 3));
-    printf("%d\n", find(a, 5, 9));
-    printf("%.3f\n", maxr(a, 0, 2));
-
-    int b[] = {1, 2, 3, 4, 5};
-    printf("%d\n", range(b, 5, 2, 4));
-    printf("%d\n", range(b, 5, 4, 2));
-
-    int n = 5;
-    n = delk(a, n, 2);
-    printf("%d\n", n);
-
-    insk(a, &n, 2, -999);
-    printf("%d %.3f\n", n, a[1]);
-
-    return 0;
-}
-```
-
 ```makefile
 CC=gcc
 CFLAGS=-Wall -I./src
@@ -218,12 +191,8 @@ L=-lm
 all:
 	$(CC) $(CFLAGS) src/main.c src/arr.c $(L) -o app
 
-test:
-	$(CC) $(CFLAGS) tests/test.c src/arr.c $(L) -o test
-	./test
-
 clean:
-	rm -f app test
+	rm -f app
 ```
 
 ```markdown
@@ -231,10 +200,9 @@ clean:
 
 Вариант 14 (п. 2 из 12).
 
-Файлы: `src/arr.h`, `src/arr.c`, `src/main.c`, `tests/test.c`
+Файлы: `src/arr.h`, `src/arr.c`, `src/main.c`
 
 Функции: `fill`, `sqr`, `print`, `var14`, `range`, `sum`, `find`, `maxr`, `delk`, `insk`
 
 Запуск: `make` -> `./app`
-Тесты: `make test`
 ```
