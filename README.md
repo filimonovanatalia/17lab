@@ -1,208 +1,192 @@
 # 17lab
-```c
-// arr.h
-double f(double x);
-double* fill(double *a, int n);
-double* sqr(double *a, int n);
-int print(double *a, int n);
-int range(const int *a, int n, int lo, int hi);
-void var14(double *a, int n);
-void lab13(void);
-double sum(double *a, int b, int e);
-int find(double *a, int n, double x);
-double maxr(double *a, int k, int m);
-int delk(double *a, int n, int k);
-int insk(double *a, int *n, int k, double v);
-```
+Поменял имена файлов обратно на arr.h, arr.c, main.c, а названия функций оставил как в задании.
+
+arr.h
 
 ```c
-// arr.c
+double func_value(double x);
+double* full_elements(double *ptr_array, int n);
+double* calc_elements(double *ptr_array, int size);
+int put_elements(double *ptr_array, int size);
+void solve_variant_14(double *ptr_array, int size);
+void task1_lab13(void);
+double sum_elements(double *ptr_array, int begin, int end);
+int find_element(double *ptr_array, int n, double element);
+double max_in_range(double *ptr_array, int k, int m);
+int delete_every_k(double *ptr_arr, int size, int k);
+int insert_after_every_k(double *ptr_arr, int *size, int k, double val);
+```
+
+arr.c
+
+```c
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
 #include "arr.h"
 
-double f(double x) {
+#define N 10
+
+double func_value(double x) {
     return x * x - 3.0;
 }
 
-double* fill(double *a, int n) {
-    double s = -5.0, e = 5.0;
+double* full_elements(double *ptr_array, int n) {
+    double start = -5.0, end = 5.0;
     for (int i = 0; i < n; i++)
-        a[i] = f(s + i * (e - s) / (n - 1));
-    return a;
+        ptr_array[i] = func_value(start + i * (end - start) / (n - 1));
+    return ptr_array;
 }
 
-double* sqr(double *a, int n) {
-    double *b = malloc(n * sizeof(double));
-    for (int i = 0; i < n; i++)
-        b[i] = a[i] * a[i];
-    return b;
+double* calc_elements(double *ptr_array, int size) {
+    double *new_array = malloc(size * sizeof(double));
+    for (int i = 0; i < size; i++)
+        new_array[i] = ptr_array[i] * ptr_array[i];
+    return new_array;
 }
 
-int print(double *a, int n) {
-    for (int i = 0; i < n; i++) {
-        printf("%8.3f ", a[i]);
+int put_elements(double *ptr_array, int size) {
+    for (int i = 0; i < size; i++) {
+        printf("%8.3f ", ptr_array[i]);
         if ((i + 1) % 10 == 0) printf("\n");
     }
     printf("\n");
     return 0;
 }
 
-int range(const int *a, int n, int lo, int hi) {
-    if (lo > hi) {
-        int t = lo;
-        lo = hi;
-        hi = t;
-    }
-    int c = 0;
-    for (int i = 0; i < n; i++)
-        if (a[i] >= lo && a[i] <= hi) c++;
-    return c;
-}
-
-void var14(double *a, int n) {
-    double mx = a[0];
-    int mi = 0;
-    for (int i = 1; i < n; i++)
-        if (a[i] > mx) {
-            mx = a[i];
-            mi = i;
+void solve_variant_14(double *ptr_array, int size) {
+    double max_val = ptr_array[0];
+    int max_index = 0;
+    for (int i = 1; i < size; i++) {
+        if (ptr_array[i] > max_val) {
+            max_val = ptr_array[i];
+            max_index = i;
         }
-    int c = 0;
-    for (int i = 0; i < mi; i++)
-        if (a[i] > 0) c++;
-    printf("max = %.3f, index = %d\n", mx, mi);
-    printf("positive before max = %d\n", c);
-}
-
-void lab13(void) {
-    float A[10], t;
-    for (int i = 0; i < 10; i++) {
-        printf("a[%d] = ", i + 1);
-        scanf("%f", &t);
-        A[i] = t;
     }
+    int positive_count = 0;
+    for (int i = 0; i < max_index; i++)
+        if (ptr_array[i] > 0) positive_count++;
+
+    printf("max = %.3f index = %d\n", max_val, max_index);
+    printf("positive before max = %d\n", positive_count);
+}
+
+void task1_lab13(void) {
+    float A[N], temp;
+    for (int i = 0; i < N; i++) {
+        printf("a[%d] = ", i + 1);
+        scanf("%f", &temp);
+        A[i] = temp;
+    }
+
+    float B[N];
+    for (int i = 0; i < N; i++) B[i] = A[i] * A[i];
+
     printf("index  input  new\n");
-    for (int i = 0; i < 10; i++)
-        printf("%d  %.3f  %.3f\n", i + 1, A[i], A[i] * A[i]);
+    for (int i = 0; i < N; i++)
+        printf("%d  %.3f  %.3f\n", i + 1, A[i], B[i]);
 }
 
-double sum(double *a, int b, int e) {
-    double s = 0;
-    for (int i = b; i <= e; i++) s += a[i];
-    return s;
+double sum_elements(double *ptr_array, int begin, int end) {
+    double sum = 0.0;
+    for (int i = begin; i <= end; i++) sum += ptr_array[i];
+    return sum;
 }
 
-int find(double *a, int n, double x) {
+int find_element(double *ptr_array, int n, double element) {
     for (int i = 0; i < n; i++)
-        if (fabs(a[i] - x) < 1e-9) return i;
+        if (fabs(ptr_array[i] - element) < 1e-9) return i;
     return -1;
 }
 
-double maxr(double *a, int k, int m) {
-    double mx = a[k];
+double max_in_range(double *ptr_array, int k, int m) {
+    double max_val = ptr_array[k];
     for (int i = k + 1; i <= m; i++)
-        if (a[i] > mx) mx = a[i];
-    return mx;
+        if (ptr_array[i] > max_val) max_val = ptr_array[i];
+    return max_val;
 }
 
-int delk(double *a, int n, int k) {
-    int c = 0;
-    for (int i = 0; i < n; i++)
-        if ((i + 1) % k != 0) a[c++] = a[i];
-    return c;
+int delete_every_k(double *ptr_arr, int size, int k) {
+    int new_size = 0;
+    for (int i = 0; i < size; i++)
+        if ((i + 1) % k != 0) ptr_arr[new_size++] = ptr_arr[i];
+    return new_size;
 }
 
-int insk(double *a, int *n, int k, double v) {
-    int m = *n;
-    for (int i = m; i > 0; i--) {
+int insert_after_every_k(double *ptr_arr, int *size, int k, double val) {
+    int n = *size;
+    for (int i = n; i > 0; i--) {
         if (i % k == 0) {
-            for (int j = m; j > i; j--) a[j] = a[j - 1];
-            a[i] = v;
-            m++;
+            for (int j = n; j > i; j--) ptr_arr[j] = ptr_arr[j - 1];
+            ptr_arr[i] = val;
+            n++;
         }
     }
-    *n = m;
-    return m;
+    *size = n;
+    return n;
 }
 ```
 
+main.c
+
 ```c
-// main.c
 #include <stdio.h>
 #include <stdlib.h>
 #include "arr.h"
 
 int main(void) {
-    lab13();
+    task1_lab13();
 
-    int n1 = 100;
-    double *a1 = malloc(n1 * sizeof(double));
-    fill(a1, n1);
+    int size100 = 100;
+    double *arr100 = malloc(size100 * sizeof(double));
+    full_elements(arr100, size100);
 
-    double sp = 0, sn = 0;
-    int cp = 0, cn = 0;
-    for (int i = 0; i < n1; i++) {
-        if (a1[i] > 0) { sp += a1[i]; cp++; }
-        else if (a1[i] < 0) { sn += a1[i]; cn++; }
+    double sum_pos = 0.0, sum_neg = 0.0;
+    int count_pos = 0, count_neg = 0;
+    for (int i = 0; i < size100; i++) {
+        if (arr100[i] > 0) {
+            sum_pos += arr100[i];
+            count_pos++;
+        } else if (arr100[i] < 0) {
+            sum_neg += arr100[i];
+            count_neg++;
+        }
     }
-    printf("sum+ = %.3f, sum- = %.3f\n", sp, sn);
-    printf("cnt+ = %d, cnt- = %d\n", cp, cn);
-    printf("avg+ = %.3f\n", cp ? sp / cp : 0.0);
+    double avg_pos = (count_pos > 0) ? (sum_pos / count_pos) : 0.0;
 
-    int n;
+    printf("arr100\n");
+    printf("sum_pos = %.3f\n", sum_pos);
+    printf("sum_neg = %.3f\n", sum_neg);
+    printf("count_pos = %d\n", count_pos);
+    printf("count_neg = %d\n", count_neg);
+    printf("avg_pos = %.3f\n", avg_pos);
+
+    int size;
     printf("size: ");
-    scanf("%d", &n);
+    scanf("%d", &size);
 
-    double *a = malloc((n * 2 + 10) * sizeof(double));
-    fill(a, n);
-    print(a, n);
+    double *ptr_array = malloc((size * 2 + 10) * sizeof(double));
+    full_elements(ptr_array, size);
+    put_elements(ptr_array, size);
 
-    var14(a, n);
-    printf("sum 1..3 = %.3f\n", sum(a, 1, 3));
-    printf("find 2.0 = %d\n", find(a, n, 2.0));
-    printf("max 1..3 = %.3f\n", maxr(a, 1, 3));
+    solve_variant_14(ptr_array, size);
+    printf("sum 1..3 = %.3f\n", sum_elements(ptr_array, 1, 3));
+    printf("find 2.0 = %d\n", find_element(ptr_array, size, 2.0));
+    printf("max 1..3 = %.3f\n", max_in_range(ptr_array, 1, 3));
 
-    double *b = sqr(a, n);
-    print(b, n);
+    double *new_array = calc_elements(ptr_array, size);
+    put_elements(new_array, size);
 
-    n = delk(a, n, 3);
-    print(a, n);
+    size = delete_every_k(ptr_array, size, 3);
+    put_elements(ptr_array, size);
 
-    insk(a, &n, 2, -999.0);
-    print(a, n);
+    insert_after_every_k(ptr_array, &size, 2, -999.0);
+    put_elements(ptr_array, size);
 
-    int ia[] = {1, 5, 3, 8, 2, 9, 4, 7};
-    printf("range = %d\n", range(ia, 8, 6, 2));
-
-    free(a1);
-    free(a);
-    free(b);
+    free(arr100);
+    free(ptr_array);
+    free(new_array);
     return 0;
 }
 ```
 
-```makefile
-CC=gcc
-CFLAGS=-Wall -I./src
-L=-lm
-
-all:
-	$(CC) $(CFLAGS) src/main.c src/arr.c $(L) -o app
-
-clean:
-	rm -f app
-```
-
-```markdown
-# lab-arrays
-
-Вариант 14 (п. 2 из 12).
-
-Файлы: `src/arr.h`, `src/arr.c`, `src/main.c`
-
-Функции: `fill`, `sqr`, `print`, `var14`, `range`, `sum`, `find`, `maxr`, `delk`, `insk`
-
-Запуск: `make` -> `./app`
-```
